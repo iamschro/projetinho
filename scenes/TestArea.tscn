@@ -1,0 +1,105 @@
+[gd_scene load_steps=8 format=3 uid="uid://bb2nwndrmgbe"]
+
+[ext_resource type="Script" uid="uid://dhei44bb2qckh" path="res://scripts/test_area.gd" id="1_kass0"]
+[ext_resource type="PackedScene" uid="uid://f2t1f8onwwas" path="res://scenes/entities/Player.tscn" id="1_r0dau"]
+[ext_resource type="PackedScene" uid="uid://def5072amvymm" path="res://scenes/powerups/ScoreMultiplier.tscn" id="2_k4iy0"]
+[ext_resource type="PackedScene" uid="uid://dyrhayd7g05pv" path="res://scenes/entities/Mob.tscn" id="2_kass0"]
+[ext_resource type="PackedScene" uid="uid://cttk2wqgt0rih" path="res://scenes/powerups/Point.tscn" id="2_s0kkr"]
+[ext_resource type="PackedScene" uid="uid://x1qn1gdxfb5w" path="res://scenes/powerups/PowerUp.tscn" id="2_vhkhg"]
+[ext_resource type="FontFile" uid="uid://db6i4nevbhoim" path="res://fonts/Xolonium-Regular.ttf" id="4_y6abp"]
+
+[node name="TestArea" type="Node2D"]
+script = ExtResource("1_kass0")
+point_scene = ExtResource("2_s0kkr")
+power_up_scene = ExtResource("2_vhkhg")
+
+[node name="ScoreMultiplier" parent="." instance=ExtResource("2_k4iy0")]
+position = Vector2(432, 560)
+
+[node name="Point" parent="." instance=ExtResource("2_s0kkr")]
+position = Vector2(440, 672)
+
+[node name="PowerUp2" parent="." instance=ExtResource("2_vhkhg")]
+position = Vector2(416, 176)
+powerup_name = "speed"
+sprite_index = 2
+
+[node name="PowerUp" parent="." instance=ExtResource("2_vhkhg")]
+position = Vector2(88, 176)
+
+[node name="Player" parent="." instance=ExtResource("1_r0dau")]
+position = Vector2(256, 328)
+shield = 2
+
+[node name="Mob" parent="." instance=ExtResource("2_kass0")]
+position = Vector2(80, 664)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+show_behind_parent = true
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 750.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20630321, 0.25090465, 0.21958002, 1)
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Counts" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Points" type="Label" parent="HUD/Counts"]
+layout_mode = 0
+offset_left = 368.0
+offset_right = 481.0
+offset_bottom = 30.0
+theme_override_fonts/font = ExtResource("4_y6abp")
+theme_override_font_sizes/font_size = 20
+text = "Points: 1"
+
+[node name="Speed" type="Label" parent="HUD/Counts"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 121.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("4_y6abp")
+theme_override_font_sizes/font_size = 20
+text = "Speed: 1"
+
+[node name="Shield" type="Label" parent="HUD/Counts"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 118.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("4_y6abp")
+theme_override_font_sizes/font_size = 20
+text = "Shield: 1"
+
+[node name="Labels" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="PointTimer" type="Timer" parent="."]
+
+[connection signal="multiplier_collected" from="ScoreMultiplier" to="." method="_on_score_multiplier_collected"]
+[connection signal="point_collected" from="Point" to="." method="_on_point_collected"]
+[connection signal="body_shape_entered" from="PowerUp" to="." method="_on_power_up_body_shape_entered"]
+[connection signal="area_entered" from="Player" to="." method="_on_player_area_entered"]
+[connection signal="critical_hit" from="Player" to="." method="_on_player_critical_hit"]
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timeout"]

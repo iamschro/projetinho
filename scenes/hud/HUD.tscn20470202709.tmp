@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://c51nxqr5ms7et"]
+
+[ext_resource type="Script" uid="uid://dlgdn1vdxepgw" path="res://scripts/hud.gd" id="1_efote"]
+[ext_resource type="FontFile" uid="uid://db6i4nevbhoim" path="res://fonts/Xolonium-Regular.ttf" id="1_k5de2"]
+[ext_resource type="PackedScene" uid="uid://lscqf1u3ky2a" path="res://scenes/hud/OptionsMenu.tscn" id="3_arwy5"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_efote"]
+
+[sub_resource type="Shortcut" id="Shortcut_vow1y"]
+events = [SubResource("InputEventAction_efote")]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_efote")
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 86.0
+grow_horizontal = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("1_k5de2")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_k5de2")
+theme_override_font_sizes/font_size = 32
+text = "Dodge the Creeps!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -208.0
+offset_right = 100.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_k5de2")
+theme_override_font_sizes/font_size = 42
+shortcut = SubResource("Shortcut_vow1y")
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="."]
+
+[node name="ConfigButton" type="Button" parent="."]
+offset_left = 140.0
+offset_top = 624.0
+offset_right = 340.0
+offset_bottom = 656.0
+theme_override_fonts/font = ExtResource("1_k5de2")
+text = "Config
+"
+
+[node name="ConfigButtonSc" type="Button" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("1_k5de2")
+theme_override_font_sizes/font_size = 27
+text = "C"
+
+[node name="OptionsMenu" parent="." instance=ExtResource("3_arwy5")]
+
+[connection signal="start_game" from="." to="." method="_on_start_game"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]

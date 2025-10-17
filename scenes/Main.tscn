@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://bujb6yf0mg474"]
+
+[ext_resource type="Script" uid="uid://c127isp7b16rn" path="res://scripts/main.gd" id="1_c01mt"]
+[ext_resource type="PackedScene" uid="uid://dyrhayd7g05pv" path="res://scenes/entities/Mob.tscn" id="2_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://f2t1f8onwwas" path="res://scenes/entities/Player.tscn" id="3_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://cttk2wqgt0rih" path="res://scenes/powerups/Point.tscn" id="3_q8u5g"]
+[ext_resource type="AudioStream" uid="uid://br5fm633lwrp5" path="res://art/House In a Forest Loop.ogg" id="4_q8u5g"]
+[ext_resource type="AudioStream" uid="uid://bi1y3xvkk2gip" path="res://art/gameover.wav" id="5_lhr70"]
+[ext_resource type="AudioStream" uid="uid://cq6qx61wbu1k5" path="res://art/Winds Of Stories.ogg" id="5_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://c51nxqr5ms7et" path="res://scenes/hud/HUD.tscn" id="6_wp0k4"]
+
+[sub_resource type="Curve2D" id="Curve2D_cm0pq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_c01mt")
+mob_scene = ExtResource("2_nxtc6")
+point_scene = ExtResource("3_q8u5g")
+
+[node name="Player" parent="." instance=ExtResource("3_jlsqs")]
+
+[node name="MobTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(240, 450)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_q8u5g")
+parameters/looping = true
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_nxtc6")
+volume_db = 10.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_lhr70")
+
+[node name="MobPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_cm0pq")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+
+[node name="HUD" parent="." instance=ExtResource("6_wp0k4")]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 750.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.20630321, 0.25090465, 0.21958002, 1)
+
+[connection signal="critical_hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]

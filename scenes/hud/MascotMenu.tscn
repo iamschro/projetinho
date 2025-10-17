@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxtmb3pjnwc6i"]
+
+[ext_resource type="Script" uid="uid://bucd428mc5nbg" path="res://scripts/hud/mascot_menu.gd" id="1_m6rdw"]
+[ext_resource type="Texture2D" uid="uid://d2c2oiennppo7" path="res://art/mascout_menu1.png" id="2_sfcnt"]
+[ext_resource type="Texture2D" uid="uid://cl4ynasxv80fn" path="res://art/mascout_menu2.png" id="3_m4kxd"]
+[ext_resource type="Texture2D" uid="uid://c18hgj1578o4w" path="res://art/36918-200.png" id="4_sfcnt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sfcnt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sfcnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m4kxd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.9
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sfcnt"]
+radius = 20.0
+
+[node name="MascotMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_m6rdw")
+
+[node name="Mascot" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sfcnt")
+frame_progress = 0.4620608
+
+[node name="Eye" type="Node2D" parent="."]
+
+[node name="White" type="Area2D" parent="."]
+
+[node name="Pupil" type="Sprite2D" parent="White"]
+position = Vector2(-1, -13)
+scale = Vector2(0.004, 0.004)
+texture = ExtResource("4_sfcnt")
+
+[node name="Shape" type="CollisionShape2D" parent="White"]
+position = Vector2(-1, -13)
+shape = SubResource("CircleShape2D_sfcnt")

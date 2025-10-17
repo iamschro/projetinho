@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://def5072amvymm"]
+
+[ext_resource type="Texture2D" uid="uid://cxsr1sdrjrec2" path="res://art/1bit 16px icons part-2 outlines.png" id="1_6bhd5"]
+[ext_resource type="Script" uid="uid://uqnwp1np32cq" path="res://scripts/entities/score_multiplier.gd" id="1_8j7mf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8j7mf"]
+atlas = ExtResource("1_6bhd5")
+region = Rect2(8, 224, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5amb2"]
+radius = 16.0
+
+[node name="ScoreMultiplier" type="Area2D"]
+script = ExtResource("1_8j7mf")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 3
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_8j7mf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5amb2")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://cttk2wqgt0rih"]
+
+[ext_resource type="Script" uid="uid://c71vhay4accul" path="res://scripts/entities/point.gd" id="1_qlloh"]
+[ext_resource type="Texture2D" uid="uid://cxsr1sdrjrec2" path="res://art/1bit 16px icons part-2 outlines.png" id="1_yv2of"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b2gih"]
+radius = 32.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yu1i"]
+atlas = ExtResource("1_yv2of")
+region = Rect2(32, 224, 17, 16)
+
+[node name="Point" type="Area2D" groups=["points"]]
+script = ExtResource("1_qlloh")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b2gih")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 3
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_0yu1i")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
